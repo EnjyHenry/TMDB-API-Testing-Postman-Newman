@@ -104,9 +104,3 @@ Pipeline stages:
 4. Publish the HTML report as a build artifact
 
 The environment file (with the API token) is not stored in the repository.
-
-## Test run
-
-Newman run over the full collection: 12 requests, 53 assertions, 24 test scripts.
-
-![Newman run dashboard](screenshots/newman-dashboard.jpg)
