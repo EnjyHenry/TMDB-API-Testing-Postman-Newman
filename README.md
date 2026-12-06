@@ -104,3 +104,4 @@ Pipeline stages:
 4. Publish the HTML report as a build artifact
 
 The environment file (with the API token) is not stored in the repository.
+![Newman run dashboard](screenshots/newman-dashboard.jpg)
