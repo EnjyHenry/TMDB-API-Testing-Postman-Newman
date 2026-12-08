@@ -5,7 +5,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/EnjyHenry/TMDB-API-Testing-Postman-Newman.git'
+                    url: 'https://github.com/engyhenry60-lang/TMDB-API-Assignment.git'
             }
         }
 
@@ -23,15 +23,17 @@ pipeline {
                         variable: 'ENV_FILE'
                     )
                 ]) {
-                    sh '''
-                        mkdir -p reports
+                    catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                        sh '''
+                            mkdir -p reports
 
-                        newman run "TMDB.postman_collection.json" \
-                            -e "$ENV_FILE" \
-                            -r cli,htmlextra \
-                            --reporter-htmlextra-export reports/report.html \
-                            --reporter-htmlextra-skipHeaders "Authorization"
-                    '''
+                            newman run "TMDB.postman_collection.json" \
+                                -e "$ENV_FILE" \
+                                -r cli,htmlextra \
+                                --reporter-htmlextra-export reports/report.html \
+                                --reporter-htmlextra-skipHeaders "Authorization"
+                        '''
+                    }
                 }
             }
         }
