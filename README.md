@@ -32,12 +32,17 @@ API testing project for [The Movie Database (TMDB) API](https://developer.themov
 
 ## CI with Jenkins
 
-The collection also runs in Jenkins, so the tests run automatically instead of by hand:
+The collection also runs in Jenkins, so the tests run automatically instead of by hand.
 
-- The pipeline pulls this repository and checks that Newman is installed on the agent.
-- It runs the collection with `newman run`, using an environment file held as a Jenkins credential, so no token is stored in the repository.
-- The HTML report is published on the build page with the HTML Publisher plugin and kept as a build artifact.
-- The run is wrapped in `catchError(buildResult: 'UNSTABLE')`, so a failing assertion marks the build unstable instead of failing it, and the report still publishes.
+Pipeline stages:
+1. Checkout the repository from GitHub
+2. Verify Newman is installed
+3. Run the Postman collection with Newman, using the environment file stored as a Jenkins credential
+4. Publish the HTML report as a build artifact
+
+The run is wrapped in `catchError(buildResult: 'UNSTABLE')`, so a failing assertion marks the build unstable instead of failing it, and the report still publishes on every build. No token is stored in the repository, because the environment file lives in a Jenkins credential.
+
+![Newman run dashboard](screenshots/newman-dashboard.jpg)
 
 ## 🐞 Finding: `Now Playing` date range inconsistency
 
@@ -102,15 +107,3 @@ The `Now Playing` endpoint returned data outside the expected date range.
 - Handling dynamic data such as date ranges and pagination
 - Running a full collection with Newman and reading automated reports
 - Thinking about API testing end to end: from searching for data to performing real actions on it
-  ## Running with Jenkins
-
-The collection runs automatically through a Jenkins pipeline defined in the `Jenkinsfile`.
-
-Pipeline stages:
-1. Checkout the repository from GitHub
-2. Verify Newman is installed
-3. Run the Postman collection with Newman, using the environment file stored as a Jenkins credential
-4. Publish the HTML report as a build artifact
-
-The environment file (with the API token) is not stored in the repository.
-![Newman run dashboard](screenshots/newman-dashboard.jpg)
