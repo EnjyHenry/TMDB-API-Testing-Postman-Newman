@@ -32,15 +32,71 @@ API testing project for [The Movie Database (TMDB) API](https://developer.themov
 
 ## CI with Jenkins
 
-The collection also runs in Jenkins, so the tests run automatically instead of by hand.
+The collection runs automatically in Jenkins. This is the pipeline configuration:
 
-Pipeline stages:
-1. Checkout the repository from GitHub
-2. Verify Newman is installed
-3. Run the Postman collection with Newman, using the environment file stored as a Jenkins credential
-4. Publish the HTML report as a build artifact
+```groovy
+pipeline {
+    agent any
 
-The run is wrapped in `catchError(buildResult: 'UNSTABLE')`, so a failing assertion marks the build unstable instead of failing it, and the report still publishes on every build. No token is stored in the repository, because the environment file lives in a Jenkins credential.
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/EnjyHenry/TMDB-API-Testing-Postman-Newman.git'
+            }
+        }
+
+        stage('Verify Newman') {
+            steps {
+                sh 'newman --version'
+            }
+        }
+
+        stage('Run Postman Tests') {
+            steps {
+                withCredentials([
+                    file(
+                        credentialsId: 'a81ab8e1-d5be-426a-9efd-806caa3cf290',
+                        variable: 'ENV_FILE'
+                    )
+                ]) {
+                    catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+                        sh '''
+                            mkdir -p reports
+
+                            newman run "TMDB.postman_collection.json" \
+                                -e "$ENV_FILE" \
+                                -r cli,htmlextra \
+                                --reporter-htmlextra-export reports/report.html \
+                                --reporter-htmlextra-skipHeaders "Authorization"
+                        '''
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            publishHTML(target: [
+                allowMissing: true,
+                alwaysLinkToLastBuild: true,
+                keepAll: true,
+                reportDir: 'reports',
+                reportFiles: 'report.html',
+                reportName: 'Newman HTML Report'
+            ])
+
+            archiveArtifacts(
+                artifacts: 'reports/report.html',
+                allowEmptyArchive: true
+            )
+        }
+    }
+}
+```
+
+The latest run's HTML report: https://enjyhenry.github.io/TMDB-API-Testing-Postman-Newman/reports/report.html
 
 ![Newman run dashboard](screenshots/newman-dashboard.jpg)
 
