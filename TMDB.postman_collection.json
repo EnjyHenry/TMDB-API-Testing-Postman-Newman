@@ -890,7 +890,7 @@
     "bearer": [
       {
         "key": "token",
-        "value": "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhZjFhY2YwYmM4ZWIyY2MyNzcyY2ExNDk1ZTA4NjlmYyIsIm5iZiI6MTc4NjkyMzE1Mi4zMjA5OTk5LCJzdWIiOiI2YTgyNDg5MDBjYTQwNmM1OTU0OTU5Y2IiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.ZZE8b0qOeY3bHYaX2VOeGQo4XoQzhQAZH3x_Yv8bT6I",
+        "value": "{{bearer_token}}",
         "type": "string"
       }
     ]
