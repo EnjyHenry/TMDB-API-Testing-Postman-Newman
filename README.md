@@ -46,11 +46,11 @@ The run is wrapped in `catchError(buildResult: 'UNSTABLE')`, so a failing assert
 
 ## 🐞 Finding: `Now Playing` date range inconsistency
 
-The `Now Playing` endpoint returned data outside the expected date range.
+The `Now Playing` endpoint returned data outside the range it declares in its own response.
 
-- **Expected:** `<expected date range>`
-- **Actual:** `<what was returned>`
-- **Test that caught it:** `<name of the test script>`
+- **Expected:** every `release_date` falls between `dates.minimum` (2026-10-28) and `dates.maximum` from the same response
+- **Actual:** one result came back with `release_date` 2026-07-29, about three months before `dates.minimum`
+- **Test that caught it:** Confirm results are within the valid date range (Scenario 9, API-TC-043)
 
 > Status code was 200, so the issue would have been missed without validating the data itself.
 
