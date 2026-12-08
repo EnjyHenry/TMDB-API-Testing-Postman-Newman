@@ -37,7 +37,7 @@ The collection also runs in Jenkins, so the tests run automatically instead of b
 - The pipeline pulls this repository and checks that Newman is installed on the agent.
 - It runs the collection with `newman run`, using an environment file held as a Jenkins credential, so no token is stored in the repository.
 - The HTML report is published on the build page with the HTML Publisher plugin and kept as a build artifact.
-- The report and the artifact are published on every build, including a failed one, so a red build still gives you the full run to read.
+- The run is wrapped in `catchError(buildResult: 'UNSTABLE')`, so a failing assertion marks the build unstable instead of failing it, and the report still publishes.
 
 ## 🐞 Finding: `Now Playing` date range inconsistency
 
