@@ -5,7 +5,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/engyhenry60-lang/TMDB-API-Assignment.git'
+                    url: 'https://github.com/EnjyHenry/TMDB-API-Testing-Postman-Newman.git'
             }
         }
 
