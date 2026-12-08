@@ -39,6 +39,8 @@ The collection runs automatically in Jenkins:
 3. It runs the collection with the environment file stored as a Jenkins credential.
 4. It publishes the HTML report on the build page, on every build.
 
+The pipeline configuration is in [Jenkinsfile](Jenkinsfile).
+
 The latest run's HTML report: https://enjyhenry.github.io/TMDB-API-Testing-Postman-Newman/reports/report.html
 
 ![Newman run dashboard](screenshots/newman-dashboard.jpg)
