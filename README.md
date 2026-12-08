@@ -59,16 +59,17 @@ The `Now Playing` endpoint returned data outside the expected date range.
 - **Postman** – building requests, authentication, environment variables, test scripts
 - **Newman** – running the collection from the command line and generating HTML reports
 - **TMDB public API** – system under test
+- **Jenkins** – running the collection automatically and publishing the HTML report
 
 ## 📁 Project structure
 
 ```
-├── collection/
-│   └── TMDB.postman_collection.json
-├── environment/
-│   └── TMDB.postman_environment.json   # no real token inside
+├── screenshots/
+│   └── newman-dashboard.jpg
 ├── reports/
-│   └── report.html                     # Newman HTML report
+│   └── report.html
+├── Jenkinsfile
+├── TMDB.postman_collection.json
 └── README.md
 ```
 
@@ -81,7 +82,7 @@ The `Now Playing` endpoint returned data outside the expected date range.
    ```
 
 2. Get a TMDB API token from your TMDB account settings.
-3. Open the environment file and set your token (do **not** commit your real token):
+3. Create an environment file with your token (do **not** commit your real token):
 
    ```
    token = <your TMDB Bearer token>
@@ -90,8 +91,8 @@ The `Now Playing` endpoint returned data outside the expected date range.
 4. Run the collection:
 
    ```bash
-   newman run collection/TMDB.postman_collection.json \
-     -e environment/TMDB.postman_environment.json \
+   newman run TMDB.postman_collection.json \
+     -e TMDB.postman_environment.json \
      -r cli,htmlextra \
      --reporter-htmlextra-export reports/report.html
    ```
