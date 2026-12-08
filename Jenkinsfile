@@ -17,6 +17,9 @@ pipeline {
 
         stage('Run Postman Tests') {
             steps {
+                // ENV_FILE is a Postman environment file, stored in Jenkins as a
+                // Secret file credential. It holds bearer_token, the TMDB API token,
+                // so the token is never written in this repository.
                 withCredentials([
                     file(
                         credentialsId: 'a81ab8e1-d5be-426a-9efd-806caa3cf290',
