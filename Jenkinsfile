@@ -30,6 +30,14 @@ pipeline {
                         sh '''
                             mkdir -p reports
 
+                            # The collection reads the token from the bearer_token variable,
+                            # so the environment file in the credential must define it.
+                            if ! grep -q "bearer_token" "$ENV_FILE"; then
+                                echo "ERROR: the environment file in this Jenkins credential has no bearer_token value."
+                                echo "Update the credential with your Postman environment, which holds the TMDB token."
+                                exit 1
+                            fi
+
                             newman run "TMDB.postman_collection.json" \
                                 -e "$ENV_FILE" \
                                 -r cli,htmlextra \
